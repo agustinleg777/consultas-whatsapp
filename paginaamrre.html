@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas Espirituales y Unión de Parejas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a060e;
+            --card-bg: rgba(24, 15, 34, 0.85);
+            --accent-gold: #d4af37;
+            --accent-purple: #7b2cbf;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1ebe5d;
+            --text-light: #f3e8ff;
+            --text-muted: #b8a3cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(123, 44, 191, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Cabecera */
+        header {
+            text-align: center;
+            padding: 15px 0 5px;
+        }
+
+        .mystic-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Botón Principal WhatsApp */
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--whatsapp-green), #128C7E);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 16px 24px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            animation: pulse 2.5s infinite;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Tarjetas de Servicios */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 8px;
+        }
+
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .service-item span.bullet {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Botones secundarios por servicio */
+        .quick-consults {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .secondary-btn {
+            background: rgba(123, 44, 191, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(123, 44, 191, 0.4);
+            border-color: var(--accent-gold);
+        }
+
+        .arrow {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Garantía / Confianza */
+        .trust-badges {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .badge strong {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(184, 163, 204, 0.5);
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="mystic-icon">🔮</div>
+            <h1>Uniones de Pareja y Trabajos Espirituales</h1>
+            <p class="subtitle">Recuperá el amor, alejá terceras personas y armonizá tu vínculo con absoluta discreción.</p>
+        </header>
+
+        <!-- Botón principal -->
+        <a href="#" class="cta-btn" data-msg="Hola, vengo de Instagram y quisiera hacer una consulta.">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            Consultar por WhatsApp Ahora
+        </a>
+
+        <!-- Consultas directas por tema -->
+        <div class="card">
+            <h2>Elegí tu consulta directa</h2>
+            <div class="quick-consults">
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por un amarre de amor / retorno de pareja.">
+                    <span>❤️ Amarres y Retorno de Pareja</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, necesito consultar por un endulzamiento y armonización.">
+                    <span>🕯️ Endulzamientos y Armonización</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por una limpieza energética o corte de daños.">
+                    <span>🌿 Limpieza Energética y Protección</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quisiera realizar una lectura / diagnóstico de mi caso.">
+                    <span>🃏 Lectura y Diagnóstico Personalizado</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Qué incluye -->
+        <div class="card">
+            <h2>¿Cómo trabajamos?</h2>
+            <ul class="service-list">
+                <li class="service-item">
+                    <span class="bullet">✦</span>
+                    <div><strong>Evaluación previa:</strong> Analizamos tu situación particular antes de iniciar cualquier trabajo.</div>
+                </li>
+                <li class="service-item">
+                    <span class="bullet">✦</span>
+                    <div><strong>Seguimiento continuo:</strong> Te acompañamos paso a paso durante todo el proceso.</div>
+                </li>
+                <li class="service-item">
+                    <span class="bullet">✦</span>
+                    <div><strong>100% Confidencial:</strong> Tus datos y tu historia se manejan con total reserva.</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Badges -->
+        <div class="trust-badges">
+            <div class="badge">
+                <strong>Atención Directa</strong>
+                Respuesta rápida por WhatsApp
+            </div>
+            <div class="badge">
+                <strong>Reserva Total</strong>
+                Privacidad garantizada
+            </div>
+        </div>
+
+        <footer>
+            Atención personalizada • Consultas online
+        </footer>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN: Poné acá tu número con código de país (sin + ni espacios)
+        // Ejemplo Argentina: 5491123456789
+        const telefono = "5492964472388";
+
+        document.querySelectorAll('[data-msg]').forEach(boton => {
+            const mensaje = encodeURIComponent(boton.getAttribute('data-msg'));
+            boton.href = `https://wa.me/${telefono}?text=${mensaje}`;
+            boton.target = "_blank";
+            boton.rel = "noopener noreferrer";
+        });
+    </script>
+</body>
+</html>
