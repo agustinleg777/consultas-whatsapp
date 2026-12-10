@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consultas Espirituales, Caminos y Retornos de Pareja</title>
+    <title>Consultas Espirituales, Apertura de Caminos y Retornos de Pareja</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -43,6 +43,189 @@
             padding: 20px 16px 96px;
             overflow-x: hidden;
             position: relative;
+        }
+
+/* Decoración mágica en los laterales izquierdo y derecho (visible en pantallas medianas y grandes) */
+        .side-ornaments {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        @media (min-width: 720px) {
+            .side-ornaments {
+                display: block;
+            }
+        }
+
+        .side-col {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: min(26vw, 310px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            padding: 36px 14px;
+            pointer-events: none;
+        }
+
+        .side-col.left {
+            left: 0;
+        }
+
+        .side-col.right {
+            right: 0;
+        }
+
+        .side-rail-line {
+            position: absolute;
+            top: 5%;
+            bottom: 5%;
+            width: 1px;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                rgba(224, 184, 65, 0.28) 25%,
+                rgba(139, 47, 201, 0.35) 50%,
+                rgba(224, 184, 65, 0.28) 75%,
+                transparent 100%
+            );
+        }
+
+        .side-col.left .side-rail-line {
+            right: 18px;
+        }
+
+        .side-col.right .side-rail-line {
+            left: 18px;
+        }
+
+        .side-glyph-card {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 1px solid rgba(224, 184, 65, 0.26);
+            background: radial-gradient(circle at 35% 35%, rgba(139, 47, 201, 0.25), rgba(10, 5, 18, 0.72));
+            box-shadow: 0 0 24px rgba(139, 47, 201, 0.16), inset 0 0 14px rgba(224, 184, 65, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(224, 184, 65, 0.68);
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            letter-spacing: 1px;
+            animation: sideFloat 7.5s ease-in-out infinite;
+        }
+
+        .side-glyph-card::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 1px dashed rgba(224, 184, 65, 0.16);
+            animation: slowSpin 28s linear infinite;
+        }
+
+        .side-col.left .side-glyph-card:nth-child(2) {
+            animation-delay: -1.8s;
+            width: 66px;
+            height: 66px;
+            font-size: 1.15rem;
+        }
+
+        .side-col.left .side-glyph-card:nth-child(3) {
+            animation-delay: -3.6s;
+        }
+
+        .side-col.left .side-glyph-card:nth-child(4) {
+            animation-delay: -5.2s;
+            width: 62px;
+            height: 62px;
+            font-size: 1.1rem;
+        }
+
+        .side-col.right .side-glyph-card:nth-child(2) {
+            animation-delay: -2.4s;
+            width: 64px;
+            height: 64px;
+            font-size: 1.15rem;
+        }
+
+        .side-col.right .side-glyph-card:nth-child(3) {
+            animation-delay: -4.4s;
+        }
+
+        .side-col.right .side-glyph-card:nth-child(4) {
+            animation-delay: -6.1s;
+            width: 68px;
+            height: 68px;
+            font-size: 1.15rem;
+        }
+
+        .side-aura {
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(18px);
+        }
+
+        .side-aura.left-top {
+            top: 8%;
+            left: -95px;
+            background: radial-gradient(circle, rgba(139, 47, 201, 0.24) 0%, transparent 70%);
+            animation: auraPulse 9s ease-in-out infinite;
+        }
+
+        .side-aura.left-bottom {
+            bottom: 10%;
+            left: -85px;
+            background: radial-gradient(circle, rgba(224, 184, 65, 0.15) 0%, transparent 70%);
+            animation: auraPulse 11s ease-in-out infinite reverse;
+        }
+
+        .side-aura.right-top {
+            top: 14%;
+            right: -95px;
+            background: radial-gradient(circle, rgba(224, 184, 65, 0.16) 0%, transparent 70%);
+            animation: auraPulse 10s ease-in-out infinite reverse;
+        }
+
+        .side-aura.right-bottom {
+            bottom: 8%;
+            right: -85px;
+            background: radial-gradient(circle, rgba(181, 23, 158, 0.22) 0%, transparent 70%);
+            animation: auraPulse 8.5s ease-in-out infinite;
+        }
+
+        @keyframes sideFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.72;
+            }
+            50% {
+                transform: translateY(-12px) rotate(4deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% {
+                transform: scale(0.96);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
         }
 
         /* Fondo místico animado con constelación, nebulosa y anillos */
@@ -708,6 +891,28 @@
     </style>
 </head>
 <body>
+    <div class="side-ornaments" aria-hidden="true">
+        <div class="side-aura left-top"></div>
+        <div class="side-aura left-bottom"></div>
+        <div class="side-aura right-top"></div>
+        <div class="side-aura right-bottom"></div>
+
+        <aside class="side-col left">
+            <div class="side-rail-line"></div>
+            <div class="side-glyph-card">☽</div>
+            <div class="side-glyph-card">✦</div>
+            <div class="side-glyph-card">❖</div>
+            <div class="side-glyph-card">✧</div>
+        </aside>
+
+        <aside class="side-col right">
+            <div class="side-rail-line"></div>
+            <div class="side-glyph-card">☼</div>
+            <div class="side-glyph-card">✦</div>
+            <div class="side-glyph-card">◈</div>
+            <div class="side-glyph-card">✧</div>
+        </aside>
+    </div>
     <div class="magic-backdrop"></div>
     <div class="magic-grid"></div>
     <div class="sacred-ring"></div>
@@ -719,7 +924,7 @@
             <div class="sigil-badge" aria-hidden="true">
                 <span class="sigil-symbol">✦</span>
             </div>
-            <h1>Consultas Espirituales, Caminos y Retornos de Pareja</h1>
+            <h1>Consultas Espirituales, Apertura de Caminos y Retornos de Pareja</h1>
             <p class="subtitle">
                 Orientación energética y espiritual enfocada en destrabar caminos, abrir puertas laborales y judiciales, limpiar cargas negativas y acompañar procesos de retorno de pareja con absoluta confidencialidad.
             </p>
@@ -733,37 +938,41 @@
         </a>
 
         <div class="card reveal">
-            <h2>Elegí tu consulta directa <span class="section-badge-txt">7 Motivos</span></h2>
+            <h2>Elegí tu consulta directa <span class="section-badge-txt">8 Motivos</span></h2>
             <p class="card-lead">
                 Seleccioná el tema que necesitás trabajar para abrir el chat directo de WhatsApp con tu número configurado y un mensaje listo para enviar.
             </p>
             <div class="quick-consults">
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura de caminos.">
-                    <span>Apertura de caminos</span>
+                    <span>🗝️ Apertura de caminos</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura laboral.">
-                    <span>Apertura laboral</span>
+                    <span>💼 Apertura laboral</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura de justicia.">
-                    <span>Apertura de justicia</span>
+                    <span>⚖️ Apertura de justicia</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Corte de trabajos.">
-                    <span>Corte de trabajos</span>
+                    <span>✂️ Corte de trabajos</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Limpieza de magia negra.">
-                    <span>Limpieza de magia negra</span>
+                    <span>🕯️ Limpieza de magia negra</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Corte de trabajos de magia negra.">
-                    <span>Corte de trabajos de magia negra</span>
+                    <span>🛡️ Corte de trabajos de magia negra</span>
                     <span class="arrow">→</span>
                 </a>
                 <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Retornos de pareja.">
-                    <span>Retornos de pareja</span>
+                    <span>❤️‍🔥 Retornos de pareja</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Pedidos particulares.">
+                    <span>✨ Pedidos particulares</span>
                     <span class="arrow">→</span>
                 </a>
             </div>
