@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consultas Espirituales y Unión de Parejas</title>
+    <title>Consultas Espirituales, Caminos y Retornos de Pareja</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0a060e;
-            --card-bg: rgba(24, 15, 34, 0.85);
+            --bg-dark: #09050d;
+            --bg-deep: #13091d;
+            --card-bg: rgba(24, 14, 35, 0.88);
             --accent-gold: #d4af37;
+            --accent-gold-soft: rgba(212, 175, 55, 0.35);
             --accent-purple: #7b2cbf;
+            --accent-crimson: #9d174d;
             --whatsapp-green: #25D366;
-            --whatsapp-hover: #1ebe5d;
-            --text-light: #f3e8ff;
-            --text-muted: #b8a3cc;
+            --whatsapp-dark: #128C7E;
+            --text-light: #f6efff;
+            --text-muted: #c2add6;
         }
 
         * {
@@ -25,128 +28,232 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(123, 44, 191, 0.25) 0%, transparent 60%),
-                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(123, 44, 191, 0.28) 0%, transparent 55%),
+                radial-gradient(circle at 15% 45%, rgba(157, 23, 77, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.14) 0%, transparent 50%);
             color: var(--text-light);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 16px;
+            padding: 20px 16px 40px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+
+        .orb-1 {
+            width: 260px;
+            height: 260px;
+            background: var(--accent-purple);
+            top: -60px;
+            left: -80px;
+            animation: floatOrbA 11s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 220px;
+            height: 220px;
+            background: var(--accent-gold);
+            bottom: 8%;
+            right: -70px;
+            opacity: 0.22;
+            animation: floatOrbB 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrbA {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 45px) scale(1.18); }
+        }
+
+        @keyframes floatOrbB {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, -40px) scale(1.15); }
         }
 
         .container {
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 22px;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Cabecera */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatMystic {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(3deg); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.48), 0 8px 24px rgba(18, 140, 126, 0.35); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0), 0 8px 24px rgba(18, 140, 126, 0.35); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 8px 24px rgba(18, 140, 126, 0.35); }
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            50%, 100% { transform: translateX(240%) skewX(-20deg); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         header {
             text-align: center;
-            padding: 15px 0 5px;
+            padding: 16px 6px 4px;
+            animation: fadeUp 0.8s ease forwards;
         }
 
         .mystic-icon {
-            font-size: 2.5rem;
-            margin-bottom: 8px;
+            font-size: 2.7rem;
+            margin-bottom: 10px;
             display: inline-block;
-            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.6));
+            animation: floatMystic 4.2s ease-in-out infinite;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            font-weight: 600;
         }
 
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: 1.7rem;
+            font-size: 1.72rem;
             color: var(--accent-gold);
-            letter-spacing: 1px;
-            line-height: 1.2;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 0.8px;
+            line-height: 1.22;
+            margin-bottom: 12px;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
         }
 
         .subtitle {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.58;
             font-weight: 300;
         }
 
-        /* Botón Principal WhatsApp */
         .cta-btn {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            background: linear-gradient(135deg, var(--whatsapp-green), #128C7E);
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark));
             color: #fff;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            padding: 16px 24px;
+            font-weight: 700;
+            font-size: 1.04rem;
+            padding: 17px 22px;
             border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             text-align: center;
-            animation: pulse 2.5s infinite;
+            animation: fadeUp 0.9s ease forwards, pulseGlow 2.6s infinite 0.9s;
+            transition: transform 0.22s ease, filter 0.22s ease;
+        }
+
+        .cta-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmerSweep 3.8s infinite;
         }
 
         .cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+            transform: translateY(-3px) scale(1.01);
+            filter: brightness(1.05);
         }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
-            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        .cta-btn:active {
+            transform: scale(0.98);
         }
 
-        /* Tarjetas de Servicios */
         .card {
             background: var(--card-bg);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 16px;
+            border: 1px solid var(--accent-gold-soft);
+            border-radius: 18px;
             padding: 20px;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 14px 34px rgba(123, 44, 191, 0.22);
         }
 
         .card h2 {
             font-family: 'Cinzel', serif;
-            font-size: 1.15rem;
+            font-size: 1.16rem;
             color: var(--accent-gold);
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+            padding-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-lead {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.58;
             margin-bottom: 14px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-            padding-bottom: 8px;
         }
 
-        .service-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .service-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.92rem;
-            line-height: 1.4;
-        }
-
-        .service-item span.bullet {
-            color: var(--accent-gold);
-            font-weight: bold;
-        }
-
-        /* Botones secundarios por servicio */
         .quick-consults {
             display: flex;
             flex-direction: column;
@@ -154,30 +261,247 @@
         }
 
         .secondary-btn {
-            background: rgba(123, 44, 191, 0.2);
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, rgba(123, 44, 191, 0.22), rgba(24, 14, 35, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.36);
             color: var(--text-light);
             text-decoration: none;
-            padding: 13px 16px;
-            border-radius: 12px;
-            font-size: 0.9rem;
+            padding: 14px 16px;
+            border-radius: 13px;
+            font-size: 0.91rem;
+            font-weight: 500;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background 0.2s, border-color 0.2s;
+            gap: 10px;
+            transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         .secondary-btn:hover {
-            background: rgba(123, 44, 191, 0.4);
+            transform: translateX(4px);
+            background: linear-gradient(135deg, rgba(123, 44, 191, 0.45), rgba(212, 175, 55, 0.14));
             border-color: var(--accent-gold);
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.98);
         }
 
         .arrow {
             color: var(--accent-gold);
             font-weight: bold;
+            font-size: 1.05rem;
+            transition: transform 0.2s ease;
         }
 
-        /* Garantía / Confianza */
+        .secondary-btn:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        .ritual-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .ritual-item {
+            background: rgba(12, 7, 19, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .ritual-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.55);
+        }
+
+        .ritual-item img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .ritual-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .ritual-caption {
+            padding: 12px 14px;
+        }
+
+        .ritual-caption strong {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .ritual-caption p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .testimonials-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .testimonial-card {
+            background: rgba(13, 8, 21, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            border-radius: 15px;
+            padding: 14px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.55);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .client-tag {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-quote {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        .chat-frame {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #060409;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chat-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 440px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .chat-frame:hover img {
+            transform: scale(1.02);
+        }
+
+        .zoom-hint {
+            display: block;
+            text-align: center;
+            font-size: 0.73rem;
+            color: var(--accent-gold);
+            padding: 6px;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .service-item strong {
+            color: var(--text-light);
+        }
+
+        .service-item span.bullet {
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-top: 1px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        details.faq-item {
+            background: rgba(12, 7, 19, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 12px;
+            padding: 12px 14px;
+            transition: border-color 0.25s ease;
+        }
+
+        details.faq-item[open] {
+            border-color: rgba(212, 175, 55, 0.55);
+        }
+
+        details.faq-item summary {
+            cursor: pointer;
+            font-size: 0.89rem;
+            font-weight: 600;
+            color: var(--text-light);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        details.faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq-item summary::after {
+            content: "+";
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: transform 0.25s ease;
+        }
+
+        details.faq-item[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        details.faq-item p {
+            margin-top: 9px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
         .trust-badges {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -187,108 +511,331 @@
 
         .badge {
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 12px 8px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            border-radius: 12px;
+            padding: 13px 10px;
             font-size: 0.8rem;
             color: var(--text-muted);
+            line-height: 1.4;
         }
 
         .badge strong {
             display: block;
             color: var(--accent-gold);
-            font-size: 0.95rem;
-            margin-bottom: 3px;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 2, 7, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 999;
+            backdrop-filter: blur(6px);
+        }
+
+        .lightbox.open {
+            display: flex;
+            animation: fadeUp 0.25s ease forwards;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 86vh;
+            border-radius: 14px;
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 16px;
+            right: 18px;
+            background: rgba(212, 175, 55, 0.18);
+            color: var(--text-light);
+            border: 1px solid var(--accent-gold);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            cursor: pointer;
         }
 
         footer {
-            margin-top: 10px;
+            margin-top: 8px;
             text-align: center;
-            font-size: 0.75rem;
-            color: rgba(184, 163, 204, 0.5);
+            font-size: 0.76rem;
+            color: rgba(194, 173, 214, 0.65);
+            line-height: 1.6;
             padding-bottom: 20px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
 
     <div class="container">
         <header>
+            <span class="tag-pill">✦ Atención Personalizada y Reserva Total ✦</span>
             <div class="mystic-icon">🔮</div>
-            <h1>Uniones de Pareja y Trabajos Espirituales</h1>
-            <p class="subtitle">Recuperá el amor, alejá terceras personas y armonizá tu vínculo con absoluta discreción.</p>
+            <h1>Consultas Espirituales, Caminos y Retornos de Pareja</h1>
+            <p class="subtitle">
+                Orientación energética y espiritual enfocada en destrabar caminos, abrir puertas laborales y judiciales, limpiar cargas negativas y acompañar procesos de retorno de pareja con absoluta confidencialidad.
+            </p>
         </header>
 
-        <!-- Botón principal -->
-        <a href="#" class="cta-btn" data-msg="Hola, vengo de Instagram y quisiera hacer una consulta.">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <a href="#" class="cta-btn" data-msg="Hola, vengo desde Instagram y quisiera hacer una consulta personalizada.">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
             </svg>
             Consultar por WhatsApp Ahora
         </a>
 
-        <!-- Consultas directas por tema -->
-        <div class="card">
-            <h2>Elegí tu consulta directa</h2>
+        <div class="card reveal">
+            <h2>Elegí tu consulta directa <span>✦</span></h2>
+            <p class="card-lead">
+                Seleccioná el motivo de tu consulta para iniciar el chat directo con tu número configurado y un mensaje listo para enviar:
+            </p>
             <div class="quick-consults">
-                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por un amarre de amor / retorno de pareja.">
-                    <span>❤️ Amarres y Retorno de Pareja</span>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura de caminos.">
+                    <span>🛤️ Apertura de caminos</span>
                     <span class="arrow">→</span>
                 </a>
-                <a href="#" class="secondary-btn" data-msg="Hola, necesito consultar por un endulzamiento y armonización.">
-                    <span>🕯️ Endulzamientos y Armonización</span>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura laboral.">
+                    <span>💼 Apertura laboral</span>
                     <span class="arrow">→</span>
                 </a>
-                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por una limpieza energética o corte de daños.">
-                    <span>🌿 Limpieza Energética y Protección</span>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Apertura de justicia.">
+                    <span>⚖️ Apertura de justicia</span>
                     <span class="arrow">→</span>
                 </a>
-                <a href="#" class="secondary-btn" data-msg="Hola, quisiera realizar una lectura / diagnóstico de mi caso.">
-                    <span>🃏 Lectura y Diagnóstico Personalizado</span>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Corte de trabajos.">
+                    <span>✂️ Corte de trabajos</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Limpieza negra.">
+                    <span>🕯️ Limpieza negra</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Corte de trabajos de magia negra.">
+                    <span>🛡️ Corte de trabajos de magia negra</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="#" class="secondary-btn" data-msg="Hola, quiero consultar por Retornos de pareja.">
+                    <span>❤️ Retornos de pareja</span>
                     <span class="arrow">→</span>
                 </a>
             </div>
         </div>
 
-        <!-- Qué incluye -->
-        <div class="card">
-            <h2>¿Cómo trabajamos?</h2>
+        <div class="card reveal">
+            <h2>Espacio de consulta y trabajo <span>🕯️</span></h2>
+            <p class="card-lead">
+                Cada caso se aborda de forma individual luego de evaluar el contexto emocional, familiar, laboral o judicial de quien consulta, buscando claridad, alivio y armonía en cada etapa.
+            </p>
+            <div class="ritual-grid">
+                <div class="ritual-item">
+                    <img src="img/velas-rojas.jpg" alt="Velas rojas, pétalos y cristales en mesa de trabajo">
+                    <div class="ritual-caption">
+                        <strong>Vínculos, armonía y retornos de pareja</strong>
+                        <p>Acompañamiento enfocado en la comunicación, la cercanía afectiva y el destrabe de distancias o frialdad entre dos personas.</p>
+                    </div>
+                </div>
+                <div class="ritual-item">
+                    <img src="img/tarot-velas.jpg" alt="Cartas de tarot dispuestas junto a velas encendidas">
+                    <div class="ritual-caption">
+                        <strong>Lectura, diagnóstico y apertura de caminos</strong>
+                        <p>Análisis orientativo del panorama actual para detectar bloqueos, momentos decisivos y pasos recomendados en el corto plazo.</p>
+                    </div>
+                </div>
+                <div class="ritual-item">
+                    <img src="img/bola-cristal.png" alt="Esfera de cristal envuelta en humo tenue">
+                    <div class="ritual-caption">
+                        <strong>Limpieza energética y corte de cargas</strong>
+                        <p>Trabajo orientado a despejar pesadez ambiental, envidias, trabas persistentes y situaciones que parecen estancadas sin motivo aparente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2>Comentarios y capturas de clientes <span>💬</span></h2>
+            <p class="card-lead">
+                Experiencias compartidas por personas que consultaron y contaron cómo evolucionaron sus situaciones personales, laborales, judiciales o de pareja. Tocá cualquier captura para ampliarla.
+            </p>
+
+            <div class="testimonials-stack">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Apertura de justicia y vínculo</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Me contó que primero llegó el alivio por haber sido sobreseída en su causa y, además, que conoció a alguien tal como se había conversado."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-1.jpg">
+                        <img src="img/chat-1.jpg" alt="Captura de chat de WhatsApp sobre resolución judicial favorable y nuevo vínculo">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Confianza, paz y claridad</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Destacó la tranquilidad y el alivio que sintió desde la primera charla, valorando la escucha y la claridad frente a las dudas del momento."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-2.jpg">
+                        <img src="img/chat-2.jpg" alt="Captura de chat de WhatsApp agradeciendo el acompañamiento y la calma">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Retorno y acercamiento de pareja</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Comentó que tras días de silencio y distancia volvieron a hablar por teléfono, notando mayor apertura y disposición para verse."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-3.jpg">
+                        <img src="img/chat-3.jpg" alt="Captura de chat de WhatsApp sobre acercamiento y conversación con la pareja">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Iniciativa y planes compartidos</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Contó el cambio de actitud respecto a la falta de iniciativa de antes: ahora comparten más días, proponen planes y preparan salidas juntos."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-4.jpg">
+                        <img src="img/chat-4.jpg" alt="Captura de chat de WhatsApp sobre planes compartidos y mejor dinámica de pareja">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Apertura de caminos y hogar</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Compartió con mucha alegría el avance en la firma de la escritura y la concreción de su casa después de tanto tiempo esperándolo."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-5.jpg">
+                        <img src="img/chat-5.jpg" alt="Captura de chat de WhatsApp celebrando la firma de escritura y vivienda propia">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <span class="client-tag">Respuesta esperada y seguimiento</span>
+                        <span class="stars">★★★★★</span>
+                    </div>
+                    <p class="testimonial-quote">
+                        "Avisó por mensaje el llamado esperado y el avance favorable en su gestión, manteniendo el contacto durante el seguimiento."
+                    </p>
+                    <div class="chat-frame" data-full="img/chat-6.jpg">
+                        <img src="img/chat-6.jpg" alt="Captura de chat de WhatsApp avisando llamado recibido y seguimiento">
+                        <span class="zoom-hint">🔍 Tocar para ampliar captura</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2>¿Cómo es el proceso de consulta? <span>✦</span></h2>
+            <p class="card-lead">
+                Cada persona llega con una historia distinta. Muchas veces se acumulan discusiones, silencios prolongados, trabas en el trabajo, demoras en trámites judiciales o la sensación de que todo cuesta el doble. Por eso, antes de definir cualquier paso, se realiza una lectura y conversación previa para entender el panorama real.
+            </p>
             <ul class="service-list">
                 <li class="service-item">
                     <span class="bullet">✦</span>
-                    <div><strong>Evaluación previa:</strong> Analizamos tu situación particular antes de iniciar cualquier trabajo.</div>
+                    <div><strong>1. Escucha y diagnóstico inicial:</strong> Contás brevemente qué está pasando (en tu pareja, en el trabajo, en un tema judicial o a nivel energético) para ubicar el foco principal.</div>
                 </li>
                 <li class="service-item">
                     <span class="bullet">✦</span>
-                    <div><strong>Seguimiento continuo:</strong> Te acompañamos paso a paso durante todo el proceso.</div>
+                    <div><strong>2. Definición del enfoque adecuado:</strong> No todos los casos requieren lo mismo; se evalúa si conviene trabajar apertura de caminos, limpieza profunda, corte de cargas o retorno de pareja.</div>
                 </li>
                 <li class="service-item">
                     <span class="bullet">✦</span>
-                    <div><strong>100% Confidencial:</strong> Tus datos y tu historia se manejan con total reserva.</div>
+                    <div><strong>3. Seguimiento cercano por WhatsApp:</strong> Durante el proceso mantenemos comunicación para revisar novedades, cambios de actitud, respuestas pendientes o dudas que vayan surgiendo.</div>
+                </li>
+                <li class="service-item">
+                    <span class="bullet">✦</span>
+                    <div><strong>4. Confidencialidad absoluta:</strong> Todo lo conversado, nombres, fechas y capturas o datos compartidos permanecen en estricta reserva.</div>
                 </li>
             </ul>
         </div>
 
-        <!-- Badges -->
-        <div class="trust-badges">
+        <div class="card reveal">
+            <h2>Preguntas frecuentes <span>❓</span></h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>¿Cómo empiezo si es mi primera vez consultando?</summary>
+                    <p>Tocás el botón de WhatsApp o elegís el tema que más se acerque a tu situación. Te enviará un mensaje armado para que puedas explicar tu caso con tranquilidad.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Las consultas son a distancia / online?</summary>
+                    <p>Sí, la atención y el seguimiento se coordinan directamente por WhatsApp, de forma ágil y privada.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Puedo consultar por más de un tema a la vez?</summary>
+                    <p>Sí. Es habitual que alguien consulte por retorno de pareja junto con limpieza energética o apertura de caminos; en la charla definimos qué priorizar primero.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Los procesos espirituales reemplazan trámites legales o médicos?</summary>
+                    <p>No. La orientación espiritual y energética acompaña el plano emocional y simbólico, pero nunca sustituye asesoramiento legal, profesional ni atención médica cuando corresponda.</p>
+                </details>
+            </div>
+        </div>
+
+        <div class="trust-badges reveal">
             <div class="badge">
                 <strong>Atención Directa</strong>
-                Respuesta rápida por WhatsApp
+                Contacto inmediato por WhatsApp
             </div>
             <div class="badge">
                 <strong>Reserva Total</strong>
-                Privacidad garantizada
+                Privacidad y discreción siempre
             </div>
         </div>
 
         <footer>
-            Atención personalizada • Consultas online
+            Atención personalizada • Consultas online • Todos los derechos reservados
         </footer>
     </div>
 
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+        <button class="lightbox-close" id="lightboxClose" type="button">Cerrar ✕</button>
+        <img id="lightboxImg" src="" alt="Captura ampliada">
+    </div>
+
     <script>
-        // CONFIGURACIÓN: Poné acá tu número con código de país (sin + ni espacios)
-        // Ejemplo Argentina: 5491123456789
         const telefono = "5492964472388";
 
         document.querySelectorAll('[data-msg]').forEach(boton => {
@@ -296,6 +843,46 @@
             boton.href = `https://wa.me/${telefono}?text=${mensaje}`;
             boton.target = "_blank";
             boton.rel = "noopener noreferrer";
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.chat-frame[data-full]').forEach(frame => {
+            frame.addEventListener('click', () => {
+                const src = frame.getAttribute('data-full');
+                const alt = frame.querySelector('img')?.alt || 'Captura de chat';
+                lightboxImg.src = src;
+                lightboxImg.alt = alt;
+                lightbox.classList.add('open');
+            });
+        });
+
+        function cerrarLightbox() {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+
+        lightboxClose.addEventListener('click', cerrarLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) cerrarLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                cerrarLightbox();
+            }
         });
     </script>
 </body>
